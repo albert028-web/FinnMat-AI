@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinnMat AI</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+    padding:40px;
+}
+
+input{
+    padding:12px;
+    width:80%;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#22c55e;
+    color:white;
+}
+
+#output{
+    margin-top:20px;
+    background:#1f2937;
+    padding:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍲 FinnMat AI</h1>
+
+<input id="input" placeholder="skriv f.eks billig middag i Oslo">
+
+<br>
+
+<button onclick="send()">Spør AI 🤖</button>
+
+<div id="output"></div>
+
+<script>
+async function send(){
+
+    const message =
+    document.getElementById("input").value;
+
+    const res = await fetch("/api/chat",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({message})
+    });
+
+    const data = await res.json();
+
+    document.getElementById("output").innerHTML =
+    data.reply;
+}
+</script>
+
+</body>
+</html>
